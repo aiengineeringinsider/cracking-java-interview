@@ -1,0 +1,6 @@
+spring.application.name: orders
+catalog.url: http://localhost:8081
+server.tomcat.threads.max: 20         # A small server. The default is 200
+spring.http.clients:
+  connect-timeout: 200ms
+  read-timeout: 300ms                 # The catalog needs 40 ms for 99.9 percent of its answers

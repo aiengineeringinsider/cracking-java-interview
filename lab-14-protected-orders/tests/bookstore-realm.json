@@ -1,0 +1,21 @@
+{
+  "realm": "bookstore",
+  "enabled": true,
+  "roles": { "realm": [ { "name": "CUSTOMER" }, { "name": "ADMIN" } ] },
+  "users": [
+    { "username": "ana", "enabled": true, "email": "ana@example.org", "emailVerified": true, "firstName": "Ana", "lastName": "A",
+      "credentials": [ { "type": "password", "value": "ana-test" } ], "realmRoles": [ "CUSTOMER" ] },
+    { "username": "ben", "enabled": true, "email": "ben@example.org", "emailVerified": true, "firstName": "Ben", "lastName": "B",
+      "credentials": [ { "type": "password", "value": "ben-test" } ], "realmRoles": [ "CUSTOMER" ] },
+    { "username": "eva", "enabled": true, "email": "eva@example.org", "emailVerified": true, "firstName": "Eva", "lastName": "E",
+      "credentials": [ { "type": "password", "value": "eva-test" } ], "realmRoles": [ "ADMIN" ] }
+  ],
+  "clients": [
+    { "clientId": "bookstore-web", "publicClient": true, "standardFlowEnabled": true, "directAccessGrantsEnabled": false,
+      "redirectUris": [ "http://localhost/back" ], "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocolMappers": [ { "name": "audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+        "config": { "included.custom.audience": "bookstore-api", "access.token.claim": "true" } } ] },
+    { "clientId": "other-app", "publicClient": true, "standardFlowEnabled": true, "directAccessGrantsEnabled": false,
+      "redirectUris": [ "http://localhost/back" ], "attributes": { "pkce.code.challenge.method": "S256" } }
+  ]
+}

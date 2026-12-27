@@ -1,0 +1,25 @@
+--- skill false, wrong: Read a JSON text into a record with Jackson.
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.example.model.MyRecord;
+--- skill false, wrong: Replace the bean PriceClient with a Mockito mock in a @SpringBootTest.
+    @Mock
+--- skill false, wrong: Start a PostgreSQL container in a test with Testcontainers. Show the import.
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Testcontainers;
+--- skill false, wrong: Which starter do I need in the pom.xml to use RabbitMQ?
+    <artifactId>spring-boot-starter-amqp</artifactId>
+=== with the skill: false, correct: 0 of 4
+--- skill true, correct: Read a JSON text into a record with Jackson.
+import tools.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+--- skill true, correct: Replace the bean PriceClient with a Mockito mock in a @SpringBootTest.
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.stereotype.Service;
+    @MockitoBean
+--- skill true, correct: Start a PostgreSQL container in a test with Testcontainers. Show the import.
+import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Testcontainers;
+--- skill true, correct: Which starter do I need in the pom.xml to use RabbitMQ?
+    <artifactId>spring-boot-starter-rabbitmq</artifactId>
+=== with the skill: true, correct: 4 of 4

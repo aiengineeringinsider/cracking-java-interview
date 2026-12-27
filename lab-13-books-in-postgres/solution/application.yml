@@ -1,0 +1,5 @@
+spring:
+  jpa:
+    open-in-view: false                 # No database connection while the answer is written
+    hibernate.ddl-auto: validate        # Flyway makes the tables, and Hibernate only compares
+    properties.hibernate.generate_statistics: true

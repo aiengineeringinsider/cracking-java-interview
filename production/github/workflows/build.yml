@@ -1,0 +1,41 @@
+name: build
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read                                 # The token can do nothing else
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true                       # A new push stops the old build
+jobs:
+  test:
+    runs-on: ubuntu-latest                       # Docker is there, so Testcontainers works
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 25, cache: maven }
+      - run: mvn -B verify
+      - uses: actions/upload-artifact@v7
+        if: failure()                            # The reason, when you are not at the computer
+        with: { name: test-reports, path: "**/target/surefire-reports" }
+  image:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 25, cache: maven }
+      - run: mvn -B package -DskipTests          # The job before tested this commit
+      - run: |                                   # The commit is the version. Never "latest"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop
+    username: shop
+    password: shop
+  sql.init.mode: always
+  ai:
+    openai:                                       # The protocol, not the company
+      api-key: ${AI_KEY:none}                     # A local server needs no key
+      timeout: 2m
+      max-retries: 1
+      chat:
+        base-url: ${CHAT_URL:http://localhost:8091/v1}
+        model: ${CHAT_MODEL:local}
+        temperature: 0
+        max-tokens: 300
+      embedding:
+        base-url: ${EMBEDDING_URL:http://localhost:8092/v1}
+        model: ${EMBEDDING_MODEL:local}
+    vectorstore.pgvector:
+      dimensions: 768                             # The length of one vector of this model
+      initialize-schema: true                     # For the lab. In production: a migration
+    session.repository.jdbc.initialize-schema: always
+    # TODO step 5: a limit for the calls of tools
+    mcp.server:
+      name: bookstore
+      protocol: STATELESS                         # Any instance can answer the next call
+      capabilities: {resource: false, prompt: false, completion: false}
+
+shop:
+  tokens-per-day: 50000
+  policies.threshold: 0.5
+
+management.endpoints.web.exposure.include: health, metrics

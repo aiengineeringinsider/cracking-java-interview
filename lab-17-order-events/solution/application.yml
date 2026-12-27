@@ -1,0 +1,9 @@
+spring:
+  application.name: orders
+  rabbitmq:
+    publisher-confirm-type: correlated        # The broker answers for each message
+    listener.simple.retry:                    # Then the message goes to the dead letter queue
+      enabled: true
+      max-retries: 2
+      initial-interval: 100ms
+relay.delay: 200ms

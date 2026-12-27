@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.aiengineeringinsider</groupId>
+  <artifactId>java-lab</artifactId>
+  <version>0.1.0</version>
+  <name>Labs for Cracking Java, Spring AI and Back-End System Design</name>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- tools/Lab.java sets these two values -->
+    <lab>lab-01-study-plan</lab>
+    <code>solution</code>
+  </properties>
+
+  <dependencies>
+    <!-- The container of Spring, for Lab 9. Spring Boot 4.2.1 uses the same version -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>7.1.1</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>6.1.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <directory>target/${lab}/${code}</directory>
+    <sourceDirectory>${lab}/${code}</sourceDirectory>
+    <testSourceDirectory>${lab}/tests</testSourceDirectory>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.16.0</version>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.7.0</version>
+        <configuration>
+          <trimStackTrace>true</trimStackTrace>
+          <includes><include>**/*Test.java</include></includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

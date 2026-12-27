@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: catalog }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }     # First a new one, then stop an old one
+  template:
+    metadata:
+      labels: { app: catalog }
+    spec:
+      terminationGracePeriodSeconds: 40                   # More than preStop and Spring together
+      containers:
+        - name: catalog
+          image: catalog:1
+          env: [{ name: VERSION, value: "1" }]
+          ports: [{ containerPort: 8080 }, { containerPort: 8081, name: management }]
+          resources:
+            requests: { cpu: 100m, memory: 300Mi }
+            limits: { memory: 300Mi }                     # No limit for the processor
+          startupProbe:                                   # Up to 60 seconds for the start
+            httpGet: { path: /actuator/health/liveness, port: management }
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:                                  # "Restart me"
+            httpGet: { path: /actuator/health/liveness, port: management }
+          readinessProbe:                                 # "Send me requests"
+            httpGet: { path: /actuator/health/readiness, port: management }
+            periodSeconds: 2
+          lifecycle:
+            preStop:                                      # The proxies must forget this pod
+              sleep: { seconds: 5 }
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog
+spec:
+  selector: { app: catalog }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget                                 # Maintenance must leave two
+metadata:
+  name: catalog
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels: { app: catalog }

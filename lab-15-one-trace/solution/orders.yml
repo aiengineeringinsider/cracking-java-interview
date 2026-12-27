@@ -1,0 +1,8 @@
+spring.application.name: orders
+server.port: 8080
+catalog.url: http://localhost:8081
+spring.http.clients:
+  connect-timeout: 500ms
+  read-timeout: 1s
+management.tracing.sampling.probability: 1.0      # Keep all traces. The default is 0.1
+management.otlp.metrics.export.enabled: false     # This lab has no collector

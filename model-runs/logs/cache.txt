@@ -1,0 +1,6 @@
+time in the first line, call 1: 1,428 tokens, 0 from the cache, 19.9 s, answer 4000
+time in the first line, call 2: 1,428 tokens, 24 from the cache, 19.8 s, answer 1000
+time in the first line, call 3: 1,428 tokens, 24 from the cache, 18.9 s, answer 1000
+time in the last line, call 1: 1,429 tokens, 3 from the cache, 19.9 s, answer 4000
+time in the last line, call 2: 1,429 tokens, 1,418 from the cache, 1.2 s, answer 1000
+time in the last line, call 3: 1,429 tokens, 1,418 from the cache, 1.4 s, answer 1000

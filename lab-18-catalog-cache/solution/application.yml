@@ -1,0 +1,5 @@
+spring:
+  application.name: catalog
+  data.redis:
+    connect-timeout: 200ms
+    timeout: 200ms                       # A slow cache is worse than no cache

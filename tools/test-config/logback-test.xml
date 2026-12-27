@@ -1,0 +1,7 @@
+<!-- The tests show only warnings and errors -->
+<configuration>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+  <root level="WARN"><appender-ref ref="CONSOLE"/></root>
+  <logger name="org.apache.catalina.loader.WebappClassLoaderBase" level="ERROR"/>
+</configuration>

@@ -1,0 +1,2 @@
+- Money is an int in cents. Never use double.
+- Do not change CartTest.java. It is the specification.

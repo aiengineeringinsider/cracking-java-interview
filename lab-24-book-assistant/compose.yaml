@@ -1,0 +1,17 @@
+# The database and two model servers, all on your computer.   docker compose up
+# Put the two files into the folder models first. The README in model-runs says where they come from.
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment: {POSTGRES_DB: shop, POSTGRES_USER: shop, POSTGRES_PASSWORD: shop}
+    ports: ["5432:5432"]
+  chat:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: -m /m/qwen3.5-4b-q4_K_M.gguf -c 12288 --jinja -np 1
+    volumes: ["./models:/m"]
+    ports: ["8091:8080"]
+  embeddings:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: -m /m/embeddinggemma-300m-q8_0.gguf --embeddings -c 2048
+    volumes: ["./models:/m"]
+    ports: ["8092:8080"]

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="shop.StockTest" tests="2" errors="1">
+  <testcase name="firstCopy" classname="shop.StockTest" time="0.01"/>
+  <testcase name="lastCopy" classname="shop.StockTest" time="1.02">
+    <error message="Connection refused" type="java.net.ConnectException"><![CDATA[java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at shop.StockTest.lastCopy(StockTest.java:31)
+]]></error>
+  </testcase>
+</testsuite>

@@ -1,0 +1,2 @@
+<!-- The examples print their own output, so the libraries stay silent -->
+<configuration><root level="OFF"/></configuration>

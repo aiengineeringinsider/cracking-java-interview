@@ -1,0 +1,29 @@
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - name: three percent of errors wake somebody after five minutes, and not before
+    interval: 1m
+    input_series:
+      - series: http_server_requests_seconds_count{application="catalog",status="200"}
+        values: 0+970x30
+      - series: http_server_requests_seconds_count{application="catalog",status="500"}
+        values: 0+30x30
+    alert_rule_test:
+      - { eval_time: 5m, alertname: ManyErrors, exp_alerts: [] }
+      - eval_time: 15m
+        alertname: ManyErrors
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: 3% of the requests fail
+              runbook: https://wiki.example.com/catalog-errors
+  - name: one error in a quiet night is not an alert
+    interval: 1m
+    input_series:
+      - series: http_server_requests_seconds_count{application="catalog",status="200"}
+        values: 0+100x30
+      - series: http_server_requests_seconds_count{application="catalog",status="500"}
+        values: 0x9 1x20
+    alert_rule_test:
+      - { eval_time: 12m, alertname: ManyErrors, exp_alerts: [] }
+      - { eval_time: 25m, alertname: ManyErrors, exp_alerts: [] }

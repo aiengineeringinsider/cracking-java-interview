@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.aiengineeringinsider</groupId>
+    <artifactId>spring-labs</artifactId>
+    <version>0.1.0</version>
+    <relativePath>../pom-spring.xml</relativePath>
+  </parent>
+  <artifactId>lab-23-agent-ready</artifactId>
+
+  <dependencies>
+    <!-- The three programs use only the JDK, so a hook can start them without Maven -->
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+</project>

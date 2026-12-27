@@ -1,0 +1,23 @@
+chapter,topic,score
+2,equals and hashCode,1
+2,sealed types and pattern matching,0
+3,HashMap internals,1
+3,streams and collectors,2
+4,garbage collection,0
+4,find a memory leak,0
+5,sliding window,1
+5,graphs and dynamic programming,0
+6,happens-before,0
+7,CompletableFuture and virtual threads,1
+8,write a blocking queue,0
+9,design patterns in Spring,1
+10,parking lot design,1
+11,bean lifecycle and proxies,1
+12,REST errors and idempotency,2
+13,transactions and isolation,1
+14,OAuth2 and the filter chain,0
+15,Testcontainers and tracing,1
+16,retries and circuit breakers,1
+17,outbox and idempotent consumers,0
+18,caching and sharding,1
+19,estimates and trade-offs,1

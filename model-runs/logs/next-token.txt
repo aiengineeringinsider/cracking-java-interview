@@ -1,0 +1,18 @@
+The capital of France is ...
+   70.0% " Paris"
+    3.4% "..."
+    1.7% " in"
+    1.7% " located"
+    1.6% " ______"
+The capital of France is not Rome. It is ...
+   98.6% " Paris"
+    0.3% "..."
+    0.1% " ______"
+    0.1% " a"
+    0.1% " which"
+In Java, a HashMap permits one null key, but a ConcurrentHashMap permits ...
+   26.0% " zero"
+   24.9% " multiple"
+   12.0% " only"
+    7.0% " none"
+    6.4% " one"

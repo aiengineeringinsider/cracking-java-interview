@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.aiengineeringinsider</groupId>
+    <artifactId>spring-labs</artifactId>
+    <version>0.1.0</version>
+    <relativePath>../pom-spring.xml</relativePath>
+  </parent>
+  <artifactId>lab-22-coding-agent</artifactId>
+
+  <dependencies>
+    <!-- Only JSON. The agent itself is plain Java -->
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jackson</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+</project>

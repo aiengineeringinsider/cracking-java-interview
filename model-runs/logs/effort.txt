@@ -1,0 +1,10 @@
+  thinking false, expected 6: wrong, 300, 240 tokens
+  thinking false, expected 200: wrong, 25, 134 tokens
+  thinking false, expected 910: wrong, 990, 171 tokens
+  thinking false, expected -56: wrong, 128, 4 tokens
+  thinking false, expected -1: wrong, 2, 17 tokens
+  thinking false, expected 2: correct, 195 tokens
+thinking false: 1 of 6 correct, 761 tokens, 106 seconds
+  thinking true, expected 6: wrong, no answer, 2000 tokens
+
+(Stopped by hand. The first answer with thinking needed 14 minutes, on a computer that also did other work.)

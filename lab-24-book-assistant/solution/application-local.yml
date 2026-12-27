@@ -1,0 +1,4 @@
+# For the models in compose.yaml: a small one on two cores needs time, and it should not think aloud
+spring.ai.openai:
+  timeout: 20m
+  chat.extra-body.chat_template_kwargs.enable_thinking: false

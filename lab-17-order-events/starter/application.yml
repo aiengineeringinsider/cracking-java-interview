@@ -1,0 +1,3 @@
+spring:
+  application.name: orders
+relay.delay: 200ms

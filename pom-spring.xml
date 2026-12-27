@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The common part of the Spring labs (11 and later). Each lab has its own pom.xml with its starters. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.aiengineeringinsider</groupId>
+  <artifactId>spring-labs</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+
+  <properties>
+    <java.version>25</java.version>
+    <!-- tools/Lab.java sets this value: starter or solution -->
+    <code>solution</code>
+  </properties>
+
+  <build>
+    <directory>${project.basedir}/../target/${project.artifactId}/${code}</directory>
+    <sourceDirectory>${project.basedir}/${code}</sourceDirectory>
+    <testSourceDirectory>${project.basedir}/tests</testSourceDirectory>
+    <resources>
+      <resource>
+        <directory>${project.basedir}/${code}</directory>
+        <excludes><exclude>**/*.java</exclude></excludes>
+      </resource>
+    </resources>
+    <testResources>
+      <testResource>
+        <directory>${project.basedir}/tests</directory>
+        <excludes><exclude>**/*.java</exclude></excludes>
+      </testResource>
+      <testResource><directory>${project.basedir}/../tools/test-config</directory></testResource>
+    </testResources>
+    <plugins>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <trimStackTrace>true</trimStackTrace>
+          <systemPropertyVariables><spring.main.banner-mode>off</spring.main.banner-mode></systemPropertyVariables>
+          <argLine>-XX:+EnableDynamicAgentLoading -Xshare:off</argLine>
+          <includes><include>**/*Test.java</include></includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

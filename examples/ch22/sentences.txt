@@ -1,0 +1,9 @@
+A payment can fail after the order was saved. The outbox keeps the event until the broker confirms it.
+The pool has ten connections. Each request waits up to three seconds for a free one.
+Each customer sees only her own orders. The filter compares the owner with the subject of the token.
+We delete a book only in the evening, because the search index needs an hour.
+Prices are integers in cents. The parcel is free from 50 euros.
+Flyway runs at the start. Never change a migration that ran in production.
+? Why do threads hang when the database is busy?
+? How do we stop a user from reading somebody else's purchases?
+? Can I edit an old SQL script?

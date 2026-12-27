@@ -1,0 +1,10 @@
+spring:
+  kafka:
+    producer:
+      acks: all                      # The leader and its copies have the event
+    consumer:
+      group-id: sales
+      auto-offset-reset: earliest    # A new group starts with the oldest event
+      enable-auto-commit: false      # Spring commits after the work, not every five seconds
+    listener:
+      concurrency: 3                 # One thread for each partition

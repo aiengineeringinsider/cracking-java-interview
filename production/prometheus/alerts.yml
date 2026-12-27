@@ -1,0 +1,20 @@
+groups:
+  - name: catalog
+    rules:
+      - alert: ManyErrors                        # 2 percent of all requests for five minutes
+        expr: |
+          sum(rate(http_server_requests_seconds_count{application="catalog",status=~"5.."}[5m]))
+            / sum(rate(http_server_requests_seconds_count{application="catalog"}[5m])) > 0.02
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of the requests fail"
+          runbook: https://wiki.example.com/catalog-errors
+      - alert: SlowRequests                      # 1 of 100 customers waits too long
+        expr: |
+          histogram_quantile(0.99, sum by (le) (
+            rate(http_server_requests_seconds_bucket{application="catalog"}[5m]))) > 0.5
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: "The p99 is {{ $value | humanizeDuration }}"

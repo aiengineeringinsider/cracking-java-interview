@@ -1,0 +1,4 @@
+spring.security.oauth2.resourceserver.jwt:
+  issuer-uri: ${ISSUER:http://localhost:8081/realms/bookstore}   # Who signs the tokens
+  principal-claim-name: preferred_username
+  # TODO: accept only tokens for "bookstore-api", and take the roles from the token

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": ["Bash(mvn -q test *)", "Bash(mvn -q test)", "Bash(git diff *)", "Bash(git status)"],
+    "ask": ["Bash(git push *)", "Edit(./pom.xml)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [{ "type": "command", "command": "java .claude/hooks/Guard.java", "onFailure": "block" }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "mvn -q test >target/last-test.log 2>&1 || java .claude/hooks/TestReport.java target/surefire-reports" }
+        ]
+      }
+    ]
+  }
+}

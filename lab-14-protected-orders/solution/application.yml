@@ -1,0 +1,6 @@
+spring.security.oauth2.resourceserver.jwt:
+  issuer-uri: ${ISSUER:http://localhost:8081/realms/bookstore}   # Who signs the tokens
+  audiences: bookstore-api                                       # The token must be for us
+  principal-claim-name: preferred_username
+  authorities-claim-expressions: "[realm_access][roles]"         # Keycloak puts the roles here
+  authority-prefix: ROLE_

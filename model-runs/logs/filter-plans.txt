@@ -1,0 +1,79 @@
+-- The plans behind the text about the filter in Chapter 24.
+--   docker run -d --name pgx -e POSTGRES_PASSWORD=x pgvector/pgvector:pg18
+--   docker exec -i pgx psql -U postgres -a < model-runs/filter-plans.sql
+create extension vector;
+CREATE EXTENSION
+create table vector_store(id bigint primary key, metadata json, embedding vector(16));
+CREATE TABLE
+create function v(a float) returns vector immutable as $$
+  select ('[' || cos(a) || ',' || sin(a) || repeat(',0', 14) || ']')::vector $$ language sql;
+CREATE FUNCTION
+insert into vector_store select i, '{"audience":"staff"}', v(random() * 0.4) from generate_series(1, 60000) i;
+INSERT 0 60000
+insert into vector_store select 100000 + i, '{"audience":"customer"}', v(0.5 + i * 0.0001)
+  from generate_series(1, 1000) i;
+INSERT 0 1000
+create index everybody on vector_store using hnsw (embedding vector_cosine_ops);
+CREATE INDEX
+analyze vector_store;
+ANALYZE
+select extversion from pg_extension where extname = 'vector';
+ extversion 
+------------
+ 1.0.0
+(1 row)
+
+create view search as select id from vector_store
+  where metadata::jsonb @@ '$.audience == "customer"'::jsonpath order by embedding <=> v(0) limit 3;
+CREATE VIEW
+-- 1. The index for all texts
+explain (analyze, buffers off, timing off) select * from search;
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Subquery Scan on search  (cost=121.05..201.74 rows=3 width=8) (actual rows=0.00 loops=1)
+   ->  Limit  (cost=121.05..201.71 rows=3 width=16) (actual rows=0.00 loops=1)
+         ->  Index Scan using everybody on vector_store  (cost=121.05..16522.53 rows=610 width=16) (actual rows=0.00 loops=1)
+               Order By: (embedding <=> '[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]'::vector)
+               Filter: ((metadata)::jsonb @@ '($."audience" == "customer")'::jsonpath)
+               Rows Removed by Filter: 19904
+               Index Searches: 1
+ Planning Time: 0.277 ms
+ Execution Time: 70.095 ms
+(9 rows)
+
+-- 2. No index, so each row is compared
+set enable_indexscan = off;
+SET
+explain (analyze, buffers off, timing off) select * from search;
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Subquery Scan on search  (cost=2076.91..2076.95 rows=3 width=8) (actual rows=3.00 loops=1)
+   ->  Limit  (cost=2076.91..2076.92 rows=3 width=16) (actual rows=3.00 loops=1)
+         ->  Sort  (cost=2076.91..2078.43 rows=610 width=16) (actual rows=3.00 loops=1)
+               Sort Key: ((vector_store.embedding <=> '[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]'::vector))
+               Sort Method: top-N heapsort  Memory: 25kB
+               ->  Seq Scan on vector_store  (cost=0.00..2069.03 rows=610 width=16) (actual rows=1000.00 loops=1)
+                     Filter: ((metadata)::jsonb @@ '($."audience" == "customer")'::jsonpath)
+                     Rows Removed by Filter: 60000
+ Planning Time: 0.180 ms
+ Execution Time: 21.233 ms
+(10 rows)
+
+reset enable_indexscan;
+RESET
+-- 3. An index only for customers
+create index for_customers on vector_store using hnsw (embedding vector_cosine_ops)
+  where metadata::jsonb @@ '$.audience == "customer"'::jsonpath;
+CREATE INDEX
+explain (analyze, buffers off, timing off) select * from search;
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Subquery Scan on search  (cost=48.96..58.59 rows=3 width=8) (actual rows=3.00 loops=1)
+   ->  Limit  (cost=48.96..58.56 rows=3 width=16) (actual rows=3.00 loops=1)
+         ->  Index Scan using for_customers on vector_store  (cost=48.96..2000.20 rows=610 width=16) (actual rows=3.00 loops=1)
+               Order By: (embedding <=> '[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]'::vector)
+               Index Searches: 1
+ Planning Time: 0.309 ms
+ Execution Time: 0.087 ms
+(7 rows)
+

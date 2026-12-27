@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="shop.CartTest" tests="3" failures="1">
+  <testcase name="empty" classname="shop.CartTest" time="0.01"/>
+  <testcase name="oneBook" classname="shop.CartTest" time="0.01"/>
+  <testcase name="total" classname="shop.CartTest" time="0.02">
+    <failure message="expected: &lt;3000&gt; but was: &lt;1000&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <3000> but was: <1000>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:528)
+	at shop.CartTest.total(CartTest.java:14)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+]]></failure>
+  </testcase>
+</testsuite>
