@@ -7,21 +7,21 @@
 <h1 align="center">Cracking Java, Spring AI &amp; Back-End System Design: Labs</h1>
 
 <p align="center">
-  24 labs and 149 runnable examples for the Java back-end interview.<br>
+  23 labs and 149 runnable examples for the Java back-end interview.<br>
   Java 25 · Spring Boot 4.2 · Spring AI 2.1 · PostgreSQL · RabbitMQ · Kafka · Redis
 </p>
 
 <p align="center">
   <a href="https://shop.beacons.ai/aiengineeringinsider/2f989fc4-c2cf-4919-b326-7063e7baaffa"><b>Get the book</b></a> ·
   <a href="#quick-start">Start</a> ·
-  <a href="#the-24-labs">Labs</a> ·
+  <a href="#the-23-labs">Labs</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#if-something-fails">Help</a>
 </p>
 
 This is the code of the book *Cracking Java, Spring AI & Back-End System Design: The Complete Interview Preparation Guide for Modern Back-End Engineers (2027 Edition)* by AI Engineering Insider.
 
-Each lab gives you a small program that is empty or broken, and tests that say when you are done. You write the code, run one command, and compare your work with our solution. The solutions pass 256 tests.
+Each lab gives you a small program that is empty or broken, and tests that say when you are done. You write the code, run one command, and compare your work with our solution. The solutions pass 251 tests.
 
 ## See It Break First
 
@@ -80,9 +80,9 @@ java tools/Lab.java 3
 
 Open `lab-03-hash-table/starter`, write the code, and run the command again until all tests pass. Then read the code in `solution`.
 
-## The 24 Labs
+## The 23 Labs
 
-Lab 3 belongs to Chapter 3 of the book, Lab 4 to Chapter 4, and so on. There are two exceptions: Chapter 21 is a list of interview questions and has no lab, and Lab 21 belongs to Chapter 17.
+Each lab has the number of its chapter in the book: Lab 3 belongs to Chapter 3, Lab 4 to Chapter 4, and so on. Chapter 1 explains the interview and Chapter 21 is a list of questions, so they have no lab. The one exception is Lab 21, which belongs to Chapter 17.
 
 🐳 = needs Docker
 
@@ -90,7 +90,6 @@ Lab 3 belongs to Chapter 3 of the book, Lab 4 to Chapter 4, and so on. There are
 
 | Lab | What you build | Tests |
 | --- | --- | --: |
-| [01 Study plan](lab-01-study-plan) | A program that reads your self-test and prints the chapters to read first | 5 |
 | [02 Payment model](lab-02-payment-model) | A money type, sealed payment types, and a `switch` that the compiler checks | 7 |
 | [03 Hash table](lab-03-hash-table) | A hash table with a resize, compared with `HashMap` in 100,000 random steps | 8 |
 | [04 Leak hunt](lab-04-leak-hunt) | A service with two memory leaks to find with `jcmd` and to repair | 3 |
@@ -175,12 +174,12 @@ lab-06-race-and-deadlock
 3. Run the tests, and read the first message, not the last one.
 4. Compare with `solution`, and say aloud what is different and why.
 
-In Labs 1 to 3, 5, 8, 10, 12, 15, and 19, all tests fail at the start. In the other labs, some tests pass immediately. This is on purpose: these labs start with code that works in part, and the tests protect the part that is correct.
+In Labs 2, 3, 5, 8, 10, 12, 15, and 19, all tests fail at the start. In the other labs, some tests pass immediately. This is on purpose: these labs start with code that works in part, and the tests protect the part that is correct.
 
 <details>
 <summary><b>Open a lab in an IDE</b></summary>
 
-For Labs 1 to 10 and Lab 19, change the values `lab` and `code` in `pom.xml`, and load the project again. For the other labs, open the `pom.xml` in the folder of the lab, and change `code` in `pom-spring.xml` to `starter`.
+For Labs 2 to 10 and Lab 19, change the values `lab` and `code` in `pom.xml`, and load the project again. For the other labs, open the `pom.xml` in the folder of the lab, and change `code` in `pom-spring.xml` to `starter`.
 
 </details>
 
@@ -308,7 +307,7 @@ Did you find a mistake? [Open an issue](https://github.com/aiengineeringinsider/
 
 The labs work without the book. The book explains why each solution is correct, what goes wrong without it, and how to say it in an interview.
 
-- 411 pages, 24 chapters, and five appendices
+- 410 pages, 24 chapters, and five appendices
 - 234 interview questions with sample answers. 212 of them were reported for 58 companies, and each of these names its source
 - Eight worked system designs, from a URL shortener to a payment ledger
 - One method for the 45 minutes of a design round, and scoring sheets for a mock interview

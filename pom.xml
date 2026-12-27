@@ -10,7 +10,7 @@
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- tools/Lab.java sets these two values -->
-    <lab>lab-01-study-plan</lab>
+    <lab>lab-02-payment-model</lab>
     <code>solution</code>
   </properties>
 
